@@ -1,0 +1,33 @@
+Techniques used for the final.
+
+Namespaces
+Coroutines
+Interfaces
+Properties (Getters/Setters)
+Scriptable Objects
+Object Pooling
+Load From Resources
+LINQ
+Unity Events
+
+Where each item is used.
+
+Namespaces - Every script should fall under the GPE338Final namespace, then from that point nested into namespaces depending on the scripts purpose.
+
+Coroutines - In the Unit Script there is a Coroutine MoveUnit. This controls the movement of the player and enemy units in the game, The reason for using a Coroutine here is with the Units being in an object pool, when they are no longer enabled the Coroutine is stopped, then when they are enabled again it starts back up. It was also for when Enemy/Player units collide, I call to stop the Movement Coroutine of both units, then in OnCollisionExit2D I start the coroutine again.
+
+Interfaces - Currently the only interface implemented is IDamagable, and at the current point of the project it's not really doing much until I get the health and attacking of the Units done.
+
+Properties - The UnitData script uses properties for all of it's member variables. The UnitType and UnitRace variables are "Read Only" so they both only have the Get method.
+
+Scriptable Objects - The UnitData class is a scriptable object with the Attribute *[CreateAssetMenu]* this will be used to generate the unit data and will eventually get loaded in.
+
+Object Pooling - Every non static object (So Units and their projectiles) is part of a single Object pool. The pool is generated at startup, and added to if more objects are needed.
+
+Load From Resources - Currently the prefabs for player units, enemy units and projectiles are loaded from resources in the GameManager script.
+
+LINQ - LINQ is used for finding the closest enemy in the Unit script, as well as finding the appropriate GameObject from the ObjectPool, as the pool has multiple types all under gameobject.
+
+UnityEvents - I made one custom UnityEvent that takes 3 parameters so that I can Spawn units with a button click, The script has the Unit type and race as variables, and then you link the script to a Unity Buttons OnClick() event, and it calls it's own event to pass that information through to the GameManager.
+
+
